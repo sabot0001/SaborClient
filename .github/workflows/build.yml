@@ -20,7 +20,7 @@ jobs:
           gradle-version: 9.2.0
 
       - name: Extrair zip
-        run: unzip -o "meuclient-1.21.11 (1).zip"
+        run: unzip -o "$(ls meuclient-v*.zip | sort -V | tail -n 1)"
 
       - name: Build
         run: cd meuclient && gradle build --no-daemon
